@@ -1,25 +1,32 @@
 const express = require('express');
 const { healthCheck } = require('../controllers/healthController');
 const { createJob } = require('../controllers/jobController');
-const { createProfile } = require('../controllers/profileController');
-const { runAnalysis } = require('../controllers/analysisController');
+const { createProfile, getProfile, updateProfile } = require('../controllers/profileController');
+const { runAnalysis, getUserAnalyses } = require('../controllers/analysisController');
 const { getSkills } = require('../controllers/skillsController');
+const { signup, signin, getCurrentUser } = require('../controllers/authController');
+const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
+// Health check (public)
 router.get('/health', healthCheck);
 
-// GET /api/skills
+// Authentication routes (public)
+router.post('/auth/signup', signup);
+router.post('/auth/signin', signin);
+router.get('/auth/me', authenticate, getCurrentUser);
+
+// Public routes
 router.get('/skills', getSkills);
 
-// POST /api/jobs
-router.post('/jobs', createJob);
-
-// POST /api/profiles
-router.post('/profiles', createProfile);
-
-// POST /api/analyze
-router.post('/analyze', runAnalysis);
+// Protected routes (require authentication)
+router.post('/jobs', authenticate, createJob);
+router.post('/profiles', authenticate, createProfile);
+router.get('/profiles/me', authenticate, getProfile);
+router.put('/profiles/me', authenticate, updateProfile);
+router.post('/analyze', authenticate, runAnalysis);
+router.get('/analyze', authenticate, getUserAnalyses);
 
 module.exports = router;
 

@@ -119,12 +119,26 @@ const runAnalysis = async (req, res) => {
       }
     }
 
-    // 6. Insert or get user profile
-    const profileResult = await query(
-      `INSERT INTO user_profiles DEFAULT VALUES
-       RETURNING id`
+    // 6. Get or create user profile for authenticated user
+    // req.user is attached by auth middleware
+    let profileResult = await query(
+      `SELECT id FROM user_profiles WHERE user_id = $1`,
+      [req.user.id]
     );
-    const profileId = profileResult.rows[0].id;
+
+    let profileId;
+    if (profileResult.rows.length === 0) {
+      // Create profile if it doesn't exist
+      const newProfileResult = await query(
+        `INSERT INTO user_profiles (user_id)
+         VALUES ($1)
+         RETURNING id`,
+        [req.user.id]
+      );
+      profileId = newProfileResult.rows[0].id;
+    } else {
+      profileId = profileResult.rows[0].id;
+    }
 
     // 7. Get skill IDs for user skills and insert user_skills
     if (normalizedUserSkills.length > 0) {
@@ -149,12 +163,12 @@ const runAnalysis = async (req, res) => {
       }
     }
 
-    // 8. Insert analysis
+    // 8. Insert analysis (linked to authenticated user)
     const analysisResult = await query(
-      `INSERT INTO analyses (job_id, profile_id)
-       VALUES ($1, $2)
+      `INSERT INTO analyses (job_id, profile_id, user_id)
+       VALUES ($1, $2, $3)
        RETURNING id, created_at`,
-      [jobId, profileId]
+      [jobId, profileId, req.user.id]
     );
     const analysisId = analysisResult.rows[0].id;
 
@@ -189,6 +203,7 @@ const runAnalysis = async (req, res) => {
     const jobSummary = `Job requires ${jobRequiredSkills.length} skill(s): ${jobRequiredSkills.join(', ')}.`;
 
     return res.status(201).json({
+      analysisId: analysisId,
       jobSummary,
       matchedSkills,
       missingSkills,
@@ -202,8 +217,75 @@ const runAnalysis = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/analyze
+ * Get all analyses for the authenticated user
+ * 
+ * Requires: Authentication middleware
+ */
+const getUserAnalyses = async (req, res) => {
+  try {
+    const analysesResult = await query(
+      `SELECT 
+         a.id,
+         a.created_at,
+         jd.raw_text as job_description,
+         jd.id as job_id
+       FROM analyses a
+       JOIN job_descriptions jd ON a.job_id = jd.id
+       WHERE a.user_id = $1
+       ORDER BY a.created_at DESC`,
+      [req.user.id]
+    );
+
+    // Get skills for each analysis
+    const analyses = await Promise.all(
+      analysesResult.rows.map(async (analysis) => {
+        const skillsResult = await query(
+          `SELECT 
+             s.name,
+             s.category,
+             ans.status
+           FROM analysis_skills ans
+           JOIN skills s ON ans.skill_id = s.id
+           WHERE ans.analysis_id = $1
+           ORDER BY s.name`,
+          [analysis.id]
+        );
+
+        const matchedSkills = skillsResult.rows
+          .filter(s => s.status === 'matched')
+          .map(s => s.name);
+        
+        const missingSkills = skillsResult.rows
+          .filter(s => s.status === 'missing')
+          .map(s => s.name);
+
+        return {
+          id: analysis.id,
+          jobId: analysis.job_id,
+          jobDescription: analysis.job_description,
+          matchedSkills,
+          missingSkills,
+          createdAt: analysis.created_at,
+        };
+      })
+    );
+
+    return res.status(200).json({
+      analyses,
+    });
+  } catch (error) {
+    console.error('Error fetching user analyses:', error);
+    return res.status(500).json({
+      error: 'An unexpected error occurred while fetching analyses',
+    });
+  }
+};
+
 module.exports = {
   runAnalysis,
+  getUserAnalyses,
 };
 
 
