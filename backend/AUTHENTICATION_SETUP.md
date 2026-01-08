@@ -1,9 +1,5 @@
 # Authentication Setup Complete
 
-Phase 2 and Phase 3 have been completed. Your backend now has JWT authentication and all routes are protected.
-
-## What Was Added
-
 ### Phase 2: Backend Authentication Setup
 
 1. **Installed Dependencies**
