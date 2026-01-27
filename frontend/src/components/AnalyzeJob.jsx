@@ -54,6 +54,8 @@ function AnalyzeJob() {
       const response = await analyzeJob({
         jobDescription,
         userSkills: skillsArray,
+        jobTitle,
+        company,
       });
 
       // Navigate to analysis details page with the results
@@ -118,7 +120,10 @@ function AnalyzeJob() {
           >
             Analyze Job
           </button>
-          <button className="text-gray-600 hover:text-gray-900 transition-colors">
+          <button
+            onClick={() => navigate('/history')}
+            className="text-gray-600 hover:text-gray-900 transition-colors"
+          >
             <svg
               className="w-6 h-6"
               fill="none"

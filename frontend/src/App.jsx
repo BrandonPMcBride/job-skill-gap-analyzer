@@ -6,6 +6,7 @@ import SignUp from './components/SignUp';
 import Profile from './components/Profile';
 import AnalyzeJob from './components/AnalyzeJob';
 import AnalysisDetails from './components/AnalysisDetails';
+import History from './components/History';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
@@ -37,6 +38,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <AnalysisDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <History />
               </ProtectedRoute>
             }
           />

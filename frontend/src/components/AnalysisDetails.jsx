@@ -4,74 +4,39 @@ import { useAuth } from '../contexts/AuthContext';
 import { analyzeJob } from '../api/analyze';
 
 /**
- * Helper function to get category for a skill
- * Maps skills to categories (Frontend, Backend, Testing, Tools, etc.)
- */
-function getSkillCategory(skill) {
-  const skillLower = skill.toLowerCase();
-  
-  const categoryMap = {
-    // Frontend
-    'react': 'Frontend',
-    'javascript': 'Frontend',
-    'typescript': 'Frontend',
-    'html': 'Frontend',
-    'css': 'Frontend',
-    'next.js': 'Frontend',
-    'nextjs': 'Frontend',
-    'tailwind css': 'Frontend',
-    'tailwindcss': 'Frontend',
-    'vue': 'Frontend',
-    'angular': 'Frontend',
-    'svelte': 'Frontend',
-    
-    // Backend
-    'node.js': 'Backend',
-    'nodejs': 'Backend',
-    'python': 'Backend',
-    'postgresql': 'Backend',
-    'sql': 'Backend',
-    'mysql': 'Backend',
-    'mongodb': 'Backend',
-    'rest apis': 'Backend',
-    'graphql': 'Backend',
-    'express': 'Backend',
-    
-    // Testing
-    'jest': 'Testing',
-    'react testing library': 'Testing',
-    'cypress': 'Testing',
-    'mocha': 'Testing',
-    'chai': 'Testing',
-    
-    // Tools
-    'git': 'Tools',
-    'docker': 'Tools',
-    'ci/cd': 'Tools',
-    'webpack': 'Tools',
-    'vite': 'Tools',
-    'rest apis': 'Tools',
-  };
-  
-  return categoryMap[skillLower] || 'Other';
-}
-
-/**
  * Organize skills by category
+ * Skills can be either objects with {name, category} or strings (for backward compatibility)
  */
 function organizeSkillsByCategory(skills) {
   const organized = {};
   
   skills.forEach(skill => {
-    const category = getSkillCategory(skill);
+    // Handle both object format {name, category} and string format (backward compatibility)
+    const skillName = typeof skill === 'object' ? skill.name : skill;
+    const category = typeof skill === 'object' && skill.category 
+      ? skill.category 
+      : 'Other';
+    
     if (!organized[category]) {
       organized[category] = [];
     }
-    organized[category].push(skill);
+    organized[category].push(skillName);
   });
   
   // Sort categories in a specific order
-  const categoryOrder = ['Frontend', 'Backend', 'Testing', 'Tools', 'Other'];
+  const categoryOrder = [
+    'Programming Languages',
+    'Frontend Development',
+    'Backend & APIs',
+    'Databases & Data',
+    'Cloud',
+    'DevOps & Infrastructure',
+    'Testing & Quality',
+    'Architecture',
+    'Security & Best Practices',
+    'Tools & Collaboration',
+    'Other'
+  ];
   const sortedCategories = {};
   
   categoryOrder.forEach(cat => {

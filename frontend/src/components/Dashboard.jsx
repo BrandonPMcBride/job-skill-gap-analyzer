@@ -54,7 +54,10 @@ function Dashboard() {
           >
             Analyze Job
           </button>
-          <button className="text-gray-600 hover:text-gray-900 transition-colors">
+          <button
+            onClick={() => navigate('/history')}
+            className="text-gray-600 hover:text-gray-900 transition-colors"
+          >
             <svg
               className="w-6 h-6"
               fill="none"
@@ -165,7 +168,10 @@ function Dashboard() {
             <p className="text-gray-600 mb-6">
               Review your previous skill gap assessments
             </p>
-            <button className="w-full bg-white text-gray-900 border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors mt-auto">
+            <button
+              onClick={() => navigate('/history')}
+              className="w-full bg-white text-gray-900 border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors mt-auto"
+            >
               View History
             </button>
           </div>

@@ -8,14 +8,23 @@
 interface AnalyzeJobRequest {
   jobDescription: string;
   userSkills: string[];
+  jobTitle?: string;
+  company?: string;
+}
+
+interface Skill {
+  name: string;
+  category: string;
 }
 
 interface AnalyzeJobResponse {
   analysisId: number;
   jobSummary: string;
-  matchedSkills: string[];
-  missingSkills: string[];
+  matchedSkills: Skill[];
+  missingSkills: Skill[];
   learningPath: string[];
+  jobTitle?: string;
+  company?: string;
 }
 
 /**
@@ -61,6 +70,8 @@ export async function analyzeJob(
       body: JSON.stringify({
         jobDescription,
         userSkills,
+        jobTitle: request.jobTitle,
+        company: request.company,
       }),
     });
 
