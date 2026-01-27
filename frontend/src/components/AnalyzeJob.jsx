@@ -446,7 +446,7 @@ function AnalyzeJob() {
                               {item.skills.map((skill) => (
                                 <span
                                   key={skill}
-                                  className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200"
+                                  className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-brand/10 text-brand border border-brand/20"
                                 >
                                   {skill}
                                 </span>
@@ -462,7 +462,7 @@ function AnalyzeJob() {
                       return (
                         <span
                           key={index}
-                          className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200 mr-2 mb-2"
+                          className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-brand/10 text-brand border border-brand/20 mr-2 mb-2"
                         >
                           {String(item)}
                         </span>

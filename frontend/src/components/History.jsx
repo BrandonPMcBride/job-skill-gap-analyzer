@@ -211,7 +211,7 @@ function History() {
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           <svg
-            className="w-8 h-8 text-blue-600"
+            className="w-8 h-8 text-brand"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -230,7 +230,7 @@ function History() {
         <nav className="flex items-center gap-6">
           <button
             onClick={() => navigate('/analyze')}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            className="bg-brand text-white px-6 py-2 rounded-lg font-medium hover:bg-brand-hover transition-colors"
           >
             Analyze Job
           </button>
@@ -335,7 +335,7 @@ function History() {
             </p>
             <button
               onClick={() => navigate('/analyze')}
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-flex items-center gap-2"
+              className="bg-brand text-white px-6 py-3 rounded-lg font-medium hover:bg-brand-hover transition-colors inline-flex items-center gap-2"
             >
               <svg
                 className="w-5 h-5"
@@ -407,7 +407,7 @@ function History() {
                                 cx="32"
                                 cy="32"
                                 r="28"
-                                stroke="#2563eb"
+                                stroke="#1993bb"
                                 strokeWidth="6"
                                 fill="none"
                                 strokeDasharray={`${2 * Math.PI * 28}`}
@@ -416,7 +416,7 @@ function History() {
                               />
                             </svg>
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="text-sm font-bold text-blue-600">{matchPercentage}%</span>
+                              <span className="text-sm font-bold text-brand">{matchPercentage}%</span>
                             </div>
                           </div>
                           <span className="text-sm text-gray-600">Match</span>
@@ -430,10 +430,6 @@ function History() {
                           <div>
                             <div className="text-2xl font-bold text-orange-600">{missingCount}</div>
                             <div className="text-sm text-gray-600">Missing</div>
-                          </div>
-                          <div>
-                            <div className="text-2xl font-bold text-gray-900">{totalSkills}</div>
-                            <div className="text-sm text-gray-600">Total</div>
                           </div>
                         </div>
                       </div>
@@ -451,7 +447,7 @@ function History() {
                         }
                         className={`p-2 rounded-lg transition-colors ${
                           analysis.isSaved
-                            ? 'text-yellow-600 hover:bg-yellow-50'
+                            ? 'text-brand hover:bg-brand/10'
                             : 'text-gray-400 hover:bg-gray-100 hover:text-gray-600'
                         }`}
                         title={analysis.isSaved ? 'Unsave analysis' : 'Save analysis'}

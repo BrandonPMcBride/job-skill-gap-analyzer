@@ -2,13 +2,49 @@
 
 A full-stack web application that helps job seekers analyze job postings and identify skill gaps between their current skillset and job requirements. Users can paste job descriptions, and the system automatically extracts required skills, compares them against their profile, and provides insights on matched and missing skills.
 
+## Screenshots
+
+### Dashboard
+The main landing page provides an overview of the application's features and quick access to key functionalities.
+
+![Dashboard](screenshots/dashboard-landing-page.png)
+
+### Authentication
+Secure sign-up and sign-in pages for user account management.
+
+![Sign Up](screenshots/sign-up-page.png)
+![Sign In](screenshots/sign-in-page.png)
+
+### Job Analysis
+Input job details and description to analyze skill requirements.
+
+![Analyze Job](screenshots/analyze-job-posting-form.png)
+
+### Analysis Results
+View detailed skill gap analysis with matched and missing skills, organized by category.
+
+![Analysis Details](screenshots/skill-gap-analysis-results.png)
+![Learning Path](screenshots/personalized-learning-path.png)
+
+### Analysis History
+Track and review all past job analyses with save and delete functionality.
+
+![History Empty State](screenshots/analysis-history-empty-state.png)
+![History with Analyses](screenshots/analysis-history-with-cards.png)
+
+### User Profile
+Manage your skills and view saved analyses.
+
+![Profile Page](screenshots/user-profile-skills-management.png)
+
 ## Features
 
 - **Job Analysis**: Paste job descriptions and automatically extract required skills using intelligent parsing
 - **Skill Matching**: Compare your skills against job requirements to see what matches and what's missing
 - **User Profiles**: Create and manage your skill profile with an easy-to-use interface
 - **Learning Paths**: Get recommendations on which skills to learn based on missing requirements
-- **Analysis History**: Track and review past job analyses (coming soon)
+- **Analysis History**: Track and review past job analyses with save and delete functionality
+- **Saved Analyses**: Save important analyses to your profile for quick access
 
 ## Tech Stack
 
@@ -67,6 +103,9 @@ job-skill-gap-analyzer/
 │   ├── tailwind.config.cjs      # Tailwind configuration
 │   ├── vite.config.js           # Vite configuration
 │   └── package.json
+│
+├── screenshots/                 # Application screenshots
+│   └── README.md               # Screenshot documentation
 │
 └── README.md
 ```

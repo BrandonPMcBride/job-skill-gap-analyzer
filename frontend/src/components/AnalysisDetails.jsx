@@ -161,7 +161,7 @@ function AnalysisDetails() {
           <p className="text-red-600 mb-4">{error || 'Analysis data not found'}</p>
           <button
             onClick={() => navigate('/analyze')}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+            className="bg-brand text-white px-6 py-2 rounded-lg hover:bg-brand-hover"
           >
             Run New Analysis
           </button>
@@ -187,7 +187,7 @@ function AnalysisDetails() {
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           <svg
-            className="w-8 h-8 text-blue-600"
+            className="w-8 h-8 text-brand"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -206,7 +206,7 @@ function AnalysisDetails() {
         <nav className="flex items-center gap-6">
           <button
             onClick={() => navigate('/analyze')}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            className="bg-brand text-white px-6 py-2 rounded-lg font-medium hover:bg-brand-hover transition-colors"
           >
             Analyze Job
           </button>
@@ -310,7 +310,7 @@ function AnalysisDetails() {
                         cx="64"
                         cy="64"
                         r="56"
-                        stroke="#2563eb"
+                        stroke="#1993bb"
                         strokeWidth="12"
                         fill="none"
                         strokeDasharray={`${2 * Math.PI * 56}`}
@@ -319,7 +319,7 @@ function AnalysisDetails() {
                       />
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-3xl font-bold text-blue-600">{matchPercentage}%</span>
+                      <span className="text-3xl font-bold text-brand">{matchPercentage}%</span>
                     </div>
                   </div>
                   <span className="text-sm text-gray-600 mt-2">Match</span>
@@ -405,16 +405,16 @@ function AnalysisDetails() {
               {stages.map((stage, index) => {
                 const colorClasses = {
                   blue: {
-                    border: 'border-blue-400',
-                    iconBg: 'bg-blue-100',
-                    iconColor: 'text-blue-600',
-                    tagBg: 'bg-blue-500',
+                    border: 'border-brand',
+                    iconBg: 'bg-brand/10',
+                    iconColor: 'text-brand',
+                    tagBg: 'bg-brand',
                   },
                   indigo: {
                     border: 'border-indigo-500',
                     iconBg: 'bg-indigo-100',
                     iconColor: 'text-indigo-600',
-                    tagBg: 'bg-blue-500',
+                    tagBg: 'bg-brand',
                   },
                   purple: {
                     border: 'border-purple-500',

@@ -415,7 +415,7 @@ function Profile() {
                                   cx="24"
                                   cy="24"
                                   r="20"
-                                  stroke="#2563eb"
+                                  stroke="#1993bb"
                                   strokeWidth="4"
                                   fill="none"
                                   strokeDasharray={`${2 * Math.PI * 20}`}
@@ -424,7 +424,7 @@ function Profile() {
                                 />
                               </svg>
                               <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="text-xs font-bold text-blue-600">{matchPercentage}%</span>
+                                <span className="text-xs font-bold text-brand">{matchPercentage}%</span>
                               </div>
                             </div>
                           </div>
@@ -438,10 +438,6 @@ function Profile() {
                               <span className="font-semibold text-orange-600">{missingCount}</span>
                               <span className="text-gray-600 ml-1">missing</span>
                             </div>
-                            <div>
-                              <span className="font-semibold text-gray-900">{totalSkills}</span>
-                              <span className="text-gray-600 ml-1">total</span>
-                            </div>
                           </div>
                         </div>
 
@@ -452,7 +448,7 @@ function Profile() {
 
                       <button
                         onClick={(e) => handleUnsaveAnalysis(analysis.id, e)}
-                        className="ml-4 p-2 rounded-lg transition-colors text-yellow-600 hover:bg-yellow-50"
+                        className="ml-4 p-2 rounded-lg transition-colors text-brand hover:bg-brand/10"
                         title="Unsave analysis"
                       >
                         <svg
