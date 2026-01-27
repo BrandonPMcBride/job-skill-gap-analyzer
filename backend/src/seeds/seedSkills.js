@@ -41,20 +41,34 @@ async function seedSkills() {
 
   for (const skill of skillsCatalog) {
     try {
-      // Insert skill if it doesn't already exist (by name)
+      // Check if skill already exists
+      const existingCheck = await query(
+        `SELECT id, category FROM skills WHERE name = $1`,
+        [skill.name]
+      );
+      const exists = existingCheck.rows.length > 0;
+
+      // Insert skill or update if it already exists (by name)
       const result = await query(
         `INSERT INTO skills (name, category, importance)
          VALUES ($1, $2, $3)
-         ON CONFLICT (name) DO NOTHING
+         ON CONFLICT (name) 
+         DO UPDATE SET 
+           category = EXCLUDED.category,
+           importance = EXCLUDED.importance
          RETURNING id`,
         [skill.name, skill.category, skill.importance]
       );
 
       if (result.rowCount > 0) {
-        console.log(`  ✅ Added: ${skill.name} (${skill.category})`);
+        if (exists) {
+          console.log(`  🔄 Updated: ${skill.name} (${skill.category})`);
+        } else {
+          console.log(`  ✅ Added: ${skill.name} (${skill.category})`);
+        }
         inserted++;
       } else {
-        console.log(`  ⏭️  Skipped (exists): ${skill.name}`);
+        console.log(`  ⏭️  Skipped: ${skill.name}`);
         skipped++;
       }
     } catch (error) {

@@ -73,6 +73,8 @@ CREATE INDEX IF NOT EXISTS idx_user_skills_skill_id ON user_skills(skill_id);
 CREATE TABLE IF NOT EXISTS job_descriptions (
     id SERIAL PRIMARY KEY,
     raw_text TEXT NOT NULL,
+    job_title VARCHAR(255),
+    company VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -123,6 +125,22 @@ CREATE TABLE IF NOT EXISTS analysis_skills (
 CREATE INDEX IF NOT EXISTS idx_analysis_skills_analysis_id ON analysis_skills(analysis_id);
 CREATE INDEX IF NOT EXISTS idx_analysis_skills_skill_id ON analysis_skills(skill_id);
 CREATE INDEX IF NOT EXISTS idx_analysis_skills_status ON analysis_skills(status);
+
+-- ============================================================================
+-- SAVED ANALYSES TABLE
+-- ============================================================================
+-- User-saved analyses for quick access
+CREATE TABLE IF NOT EXISTS saved_analyses (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    analysis_id INTEGER NOT NULL REFERENCES analyses(id) ON DELETE CASCADE,
+    saved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, analysis_id)
+);
+
+-- Indexes for lookups
+CREATE INDEX IF NOT EXISTS idx_saved_analyses_user_id ON saved_analyses(user_id);
+CREATE INDEX IF NOT EXISTS idx_saved_analyses_analysis_id ON saved_analyses(analysis_id);
+CREATE INDEX IF NOT EXISTS idx_saved_analyses_saved_at ON saved_analyses(saved_at DESC);
 
 -- ============================================================================
 -- TRIGGERS

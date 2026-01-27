@@ -12,7 +12,18 @@
 const skillsCatalog = require('../data/skillsCatalog');
 
 // Categories considered "technical"
-const TECH_CATEGORIES = ['Frontend', 'Backend', 'DevOps', 'Database', 'Cloud', 'Mobile'];
+const TECH_CATEGORIES = [
+  'Programming Languages',
+  'Frontend Development',
+  'Backend & APIs',
+  'Databases & Data',
+  'Cloud',
+  'DevOps & Infrastructure',
+  'Testing & Quality',
+  'Architecture',
+  'Security & Best Practices',
+  'Tools & Collaboration'
+];
 
 /**
  * Normalizes text for matching:
@@ -38,6 +49,30 @@ function normalizeText(text) {
 }
 
 /**
+ * Skill aliases map - maps common variations to canonical skill names
+ * Used to match variations like "REST API" → "REST APIs", "AngularJS" → "Angular"
+ */
+const skillAliases = {
+  'rest api': 'REST APIs',
+  'restapis': 'REST APIs',
+  'html5': 'HTML',
+  'css3': 'CSS',
+  'angularjs': 'Angular',
+  'react.js': 'React',
+  'reactjs': 'React',
+  'nodejs': 'Node.js',
+  'node js': 'Node.js',
+  'typescript': 'TypeScript',
+  'javascript': 'JavaScript',
+  'ci/cd': 'CI/CD',
+  'continuous integration': 'CI/CD',
+  'continuous deployment': 'CI/CD',
+  'git': 'Git',
+  'github': 'GitHub',
+  'gitlab': 'GitLab',
+};
+
+/**
  * Normalizes a skill name for matching
  * 
  * @param {string} skillName - Skill name from catalog
@@ -49,7 +84,7 @@ function normalizeSkillName(skillName) {
 
 /**
  * Checks if a skill is mentioned in normalized text
- * Uses word boundary matching to avoid partial matches
+ * Uses improved word boundary matching that handles version numbers and suffixes
  * 
  * @param {string} normalizedText - Normalized job description
  * @param {string} skillName - Skill name to search for
@@ -58,12 +93,30 @@ function normalizeSkillName(skillName) {
 function skillMatchesText(normalizedText, skillName) {
   const normalizedSkill = normalizeSkillName(skillName);
   
+  // First, check if any aliases match
+  // If text contains an alias that maps to this skill name, it's a match
+  for (const [alias, canonicalName] of Object.entries(skillAliases)) {
+    if (normalizeSkillName(canonicalName) === normalizedSkill) {
+      // Check if the alias appears in the text with word boundaries
+      const aliasPattern = new RegExp(`(^|\\s|\\b)${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|\\b|$)`, 'i');
+      if (aliasPattern.test(normalizedText)) {
+        return true;
+      }
+    }
+  }
+  
   // Escape special regex characters in skill name
   const escapedSkill = normalizedSkill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   
-  // Match as whole word (with word boundaries)
-  // Use \b for word boundaries, but also handle . and # in skill names
-  const pattern = new RegExp(`(^|\\s|\\b)${escapedSkill}(\\s|\\b|$)`, 'i');
+  // Improved matching pattern:
+  // - Word boundaries at start (^|\s|\b)
+  // - Skill name
+  // - Word boundaries OR version numbers/suffixes at end (\s|\b|$|[0-9]|js|jsx|ts|tsx)
+  // This handles: HTML5, CSS3, AngularJS, React.js, etc.
+  const pattern = new RegExp(
+    `(^|\\s|\\b)${escapedSkill}(\\s|\\b|$|[0-9]+|js|jsx|ts|tsx|\\s)`, 
+    'i'
+  );
   
   return pattern.test(normalizedText);
 }
